@@ -68,6 +68,13 @@ Before changing any shared surface, launch/print owners must send the proposed f
 
 Supabase development branch replay reports `MIGRATIONS_FAILED` for every listed branch, including `main`. A Supabase Support request was submitted November 28 for project `edaigbnnofyxcfbpcvct`, requesting branch provisioning/replay recovery only. Do not repair, reset, rebase, rewrite, or delete production migration history.
 
+### Fresh diagnostic evidence
+
+- Ticket: `SU-572615`; Supabase AI support escalated the issue to a human engineer.
+- Retained no-data diagnostic branch: `codex/tutor-replay-diagnostic-20261128` (`gupzrbmevxoownwmfaxz`).
+- At 2026-11-28 07:52 UTC, replay failed with SQLSTATE `42P01`: `public.support_tickets` does not exist while a historical migration executes `DROP POLICY IF EXISTS "Users can view own tickets" ON public.support_tickets`.
+- The exact error and a request for the supported repair were replied to Support. This is an ordering/guard failure in branch replay; do not edit the applied historical migration or production history until Support provides its recovery direction.
+
 ## Safe preparation already completed
 
 - App commit `b004d44`: atomic-board contract, device activation/revocation design, preparation tests, and removal of an unreferenced Next-only page; no live Tutor behavior change.
