@@ -79,8 +79,15 @@ Supabase development branch replay reports `MIGRATIONS_FAILED` for every listed 
 
 - App commit `b004d44`: atomic-board contract, device activation/revocation design, preparation tests, and removal of an unreferenced Next-only page; no live Tutor behavior change.
 - Bridge commit `d48a17d`: `server/cmd/tutor-latency-report`, an offline numeric-only first-audio report; it accepts operator-provided transcript-free lines on stdin and has no runtime bridge wiring.
+- Bridge commit `9689bde` (pushed to the `visionary-tutor` branch of the Visionary fork): fixed parent-gateway mode handoff. `STACKCHAN_TUTOR_MODE` accepts only `math` (default), `reading`, `science`, or `bible`; invalid/unset values fall back to Math. The gateway sends that value only to the trusted `tutor-robot-session` instructions action, where the existing server validation remains a second check. The robot/device cannot choose it. Focused isolated Go tests passed. No VPS rebuild/restart or physical canary was performed; rollback is removing the variable or setting it to `math`.
 - Hosted restore/reconnect evidence is documented in app commit `b2f2f6d` and `docs/ROADMAP.md`.
 - Tutor gate is in app commit `1a299e7`; migration filename alignment is in `952c89b`.
+
+### Deferred subject/persona work
+
+- A parent-dashboard, per-device mode picker requires a forward-only preference migration and synthetic RLS tests, so it remains blocked by Supabase branch-replay recovery.
+- Reading is the dedicated Language Arts capability. A separate English/Language Arts mode must not be approximated by arbitrary prompts.
+- Do not add AMIE personas, real-person imitation, arbitrary prompt text, or cloned voices to Tutor Buddy. Any later teaching-style presets must be fixed, child-safe labels and independently tested.
 
 ## Resume order after Supabase Support recovery
 
@@ -91,7 +98,7 @@ Supabase development branch replay reports `MIGRATIONS_FAILED` for every listed 
 5. Use `tutor-latency-report` to compare no-tool, one-tool, and multi-tool turns. Require p95 improvement before robot promotion.
 6. Require counsel-approved privacy/consent wording and owner sign-off before any outside-family robot enrollment.
 
-## Exact note for Dot — delivery pending a connected recipient
+## Exact note for Dot — delivered November 28
 
 > **Tutor Buddy December 15 free invited cohort — candidate and scope**
 >
