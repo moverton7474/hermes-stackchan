@@ -1,0 +1,103 @@
+# Comprehensive Tutor Buddy Continuation Handoff — November 28, 2026
+
+## Mission and ownership
+
+Tutor Buddy is additive to Visionary AI Coach. The Tutor engineering owner controls Tutor changes in the shared app, feature flags, Supabase surfaces, bridge, and deployment. Do not modify AMIE prompts/functions/clients or Coach behavior unless a child-data-isolation change is strictly necessary, forward-only, and covered by tests. Dot handles launch preparation separately; route launch QA findings to Tutor engineering.
+
+## Current launch candidate for the December 15 invited free cohort
+
+| Item | Verified value |
+|---|---|
+| Candidate app commit | `b004d44703ffa8ca3399cb3c82f50457637a96cd` (`b004d44`) |
+| Candidate preview | `https://ai-coach-review-h1qe2vbiz-gf-accelerate-llcs-projects.vercel.app` |
+| Preview state | Vercel Ready; preview-only, no public-domain assignment; direct unauthenticated request is Vercel-protected (302) |
+| Candidate verification | 124 focused Tutor/Coach/AMIE tests; `tsc --noEmit`; Vite production build + bundle budget; isolated Go latency-tool test |
+| Production enrollments | Not authorized by this handoff; no outside-family enrollment executed |
+
+### Full Tutor Buddy software access for invited web users
+
+- Parent-managed child profile and consent flow.
+- Tutor dashboard with skills/progress, study sessions, needs review, content, parent settings, study schedule, weekly report, and rewards/progress display.
+- Web Tutor voice, Math default mode, Reading fluency/comprehension, Science, and Bible modes.
+- Live whiteboard, board answer guardrails, REST fallback when browser Realtime is unavailable, quiz, homework help, flashcards, and child curriculum/content workflows.
+- Parent data controls: Tutor data export/deletion flows; direct child-profile deletion is blocked in favor of the audited purge route.
+- Tutor-only emergency gate `tutor_buddy_enabled`, currently enabled. Disabling it unmounts Tutor navigation, Tutor route, board mirror, and robot lesson banner without changing Coach or AMIE.
+
+### Outside-family web cohort gates that remain
+
+- Counsel-approved consent/privacy language is required before broad enrollment.
+- Supabase disposable branch replay must be healthy before activation/RLS/atomic-board synthetic tests are considered complete.
+- No claim that the robot is included in invited web software access.
+
+## Robot readiness is separate from web software readiness
+
+### Household robot canary: verified
+
+- One StackChan reaches the hosted TLS/WSS Tutor gateway at `tutor-gateway.visionaryai.marketing` without a laptop connection.
+- Hosted gateway has loopback-only container binding, public TLS OTA/WSS routes, denied public root, and a root-only release receipt.
+- Owner-present restore-from-archive rehearsal passed: verified image reloaded, `tutor-gateway` recreated, OTA validated, robot reconnected, and a new hosted Tutor session persisted.
+- Laptop bridge, factory `ota_0`/tb1 path, encrypted flash/NVS backups, and the archived gateway image/configuration remain rollback assets.
+
+### Robot readiness: not ready for outside-family enrollment
+
+- Current device enrollment still needs one-time activation/revocation. Device identity headers alone must never become authorization.
+- Hosted first-audio telemetry remains above enterprise p95 target on tool-heavy board turns; latest measured 24-hour distribution before this handoff: 67 samples, p50 690 ms, p95 4,445 ms, max 12,916 ms.
+- The atomic `board_show_and_ask` contract is documentation/test preparation only and is not registered in live Tutor tools.
+- Do not flash, reboot, alter Wi-Fi/NVS, or change an OTA endpoint without explicit owner-present confirmation, fresh encrypted backup/readback, and documented rollback.
+
+## Parent consent, isolation, and data-rights evidence
+
+| Control | Evidence |
+|---|---|
+| Parent consent and settings | `components/TutorConsentGate.tsx`, `components/TutorParentSettings.tsx`, Tutor consent/policy tests |
+| Parent-controlled export/deletion | `supabase/functions/tutor-data/`; audited purge protections in `20261127152147_tutor_child_purge_guard.sql` |
+| Child ownership isolation | `child_profiles`, Tutor source/session RLS checks; synthetic design requires Parent A/B and Child A/B denial tests |
+| Knowledge isolation | `20261127151613_tutor_child_team_visibility_guard.sql`; child sources are `team_visible=false`, excluded from adult AMIE context/team access; Homework Help scoped to matching `child_id` |
+| Production read-only evidence | Owner saw expected child resources; unrelated authenticated and anonymous role checks saw zero child profile/session/source rows |
+| Regression evidence | Focused privacy/data-rights, AMIE-isolation, Tutor Board, mode, and gate suites; latest cohort candidate verification: 124 tests |
+
+No raw child transcript, image, Wi-Fi credential, device secret, or production export belongs in launch QA artifacts or support tickets.
+
+## Shared surfaces: change-control warning for Coach and free-print work
+
+Tutor shares the Vite app shell (`App.tsx`), signed-in navigation, Supabase Auth project, `public` schema, shared `feature_flags`, Supabase client/bundle, shared Knowledge Base infrastructure, model quota/configuration, notifications/email infrastructure, and Vercel deployment project with Coach/AMIE and free-print work.
+
+Before changing any shared surface, launch/print owners must send the proposed file, migration, table/function, flag, environment, and deployment target to Tutor engineering. In particular, do not change `App.tsx`, `lib/feature-flags.ts`, shared Supabase migrations/RLS, shared knowledge queries, authentication/session handling, or Vercel project/environment settings without Tutor review. Tutor’s default-on gate exists specifically to shut off the Tutor surface without altering Coach/AMIE.
+
+## Active external blocker
+
+Supabase development branch replay reports `MIGRATIONS_FAILED` for every listed branch, including `main`. A Supabase Support request was submitted November 28 for project `edaigbnnofyxcfbpcvct`, requesting branch provisioning/replay recovery only. Do not repair, reset, rebase, rewrite, or delete production migration history.
+
+## Safe preparation already completed
+
+- App commit `b004d44`: atomic-board contract, device activation/revocation design, preparation tests, and removal of an unreferenced Next-only page; no live Tutor behavior change.
+- Bridge commit `d48a17d`: `server/cmd/tutor-latency-report`, an offline numeric-only first-audio report; it accepts operator-provided transcript-free lines on stdin and has no runtime bridge wiring.
+- Hosted restore/reconnect evidence is documented in app commit `b2f2f6d` and `docs/ROADMAP.md`.
+- Tutor gate is in app commit `1a299e7`; migration filename alignment is in `952c89b`.
+
+## Resume order after Supabase Support recovery
+
+1. Confirm a freshly created no-production-data branch reports healthy.
+2. Run synthetic Parent A/B, Child A/B, Device A/B tests for RLS, source privacy, lease expiry, purge, activation/revocation, credential replay, idempotency, quiz/reward/FSRS, and atomic-board retries.
+3. Implement forward-only activation/revocation schema and gateway validation behind default-off Tutor-only compatibility flags.
+4. Implement the atomic board operation only after its transaction/idempotency suite passes; retain existing individual board tools as rollback.
+5. Use `tutor-latency-report` to compare no-tool, one-tool, and multi-tool turns. Require p95 improvement before robot promotion.
+6. Require counsel-approved privacy/consent wording and owner sign-off before any outside-family robot enrollment.
+
+## Exact note for Dot — delivery pending a connected recipient
+
+> **Tutor Buddy December 15 free invited cohort — candidate and scope**
+>
+> Candidate: `b004d44703ffa8ca3399cb3c82f50457637a96cd` (`b004d44`). Preview: `https://ai-coach-review-h1qe2vbiz-gf-accelerate-llcs-projects.vercel.app` (Vercel Ready; protected preview, not public production).
+>
+> Invited web-software access includes parent-managed child profiles/consent, Tutor dashboard/progress, web voice tutoring in Math/Reading/Science/Bible modes, whiteboard with Realtime fallback, quiz/homework/flashcards/content, parent settings, and audited data export/deletion controls. The candidate passed 124 focused Tutor/Coach/AMIE tests, `tsc --noEmit`, and the production build.
+>
+> Web readiness is separate from robot readiness. Household hosted robot canary and restore/reconnect passed, but outside-family robot use is blocked by one-time activation/revocation, synthetic branch validation, tool-heavy p95 latency remediation, and counsel-approved consent/privacy text. Do not represent the robot as included in the invited web cohort.
+>
+> Evidence: child sources are excluded from adult/team context; direct child deletion is routed through audited purge controls; unrelated authenticated/anonymous read-only checks returned zero child resources. Do not alter shared `App.tsx`, feature flags, Supabase Auth/RLS/knowledge surfaces, or Vercel project settings without Tutor engineering review: Coach and free-print share those surfaces.
+
+## Next-session prompt
+
+```text
+Continue Tutor Buddy as sole engineering owner. Read C:\Users\mover\hermes-stackchan\SESSION-HANDOFF-2026-11-28-COMPREHENSIVE-TUTOR-BUDDY.md end to end before edits. Check the Supabase Support response and branch status first. Do not modify AMIE/Coach, production migration history, shared RLS, robot firmware/NVS, or outside-family enrollment until the documented gates pass. Preserve the laptop bridge and hosted rollback artifacts.
+```
