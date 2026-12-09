@@ -73,7 +73,9 @@ Supabase development branch replay reports `MIGRATIONS_FAILED` for every listed 
 - Ticket: `SU-572615`; Supabase AI support escalated the issue to a human engineer.
 - Retained no-data diagnostic branch: `codex/tutor-replay-diagnostic-20261128` (`gupzrbmevxoownwmfaxz`).
 - At 2026-11-28 07:52 UTC, replay failed with SQLSTATE `42P01`: `public.support_tickets` does not exist while a historical migration executes `DROP POLICY IF EXISTS "Users can view own tickets" ON public.support_tickets`.
+- On 2026-12-08, a disposable local Supabase replay of the copied migration chain failed earlier at `20250110120000_voice_coach_vision_boards.sql` with SQLSTATE `42P01` (`vision_boards` absent). This proves migration/schema drift is multi-step; it is not safe to "fix" with a single forward-only migration.
 - The exact error and a request for the supported repair were replied to Support. This is an ordering/guard failure in branch replay; do not edit the applied historical migration or production history until Support provides its recovery direction.
+- Local fixture-only safeguard validation passed on 2026-12-08: 171 tests across child authentication, data rights, leases, policy, quiz integrity/idempotency, enterprise preparation, and AMIE child-knowledge isolation. This is useful pre-branch evidence but does not replace live/disposable-branch RLS validation.
 
 ## Safe preparation already completed
 
